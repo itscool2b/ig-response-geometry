@@ -38,12 +38,19 @@ Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
 .\.venv-cpu\Scripts\python.exe -m analysis.paired_rescoring.influence --verify runs/reproduce-influence
 .\.venv-cpu\Scripts\python.exe analysis/numerical_case/2026-10-01-v1/summarize.py --output runs/reproduce-numerical
 .\.venv-cpu\Scripts\python.exe -m analysis.revision.nested_grid_aliasing --output runs/reproduce-aliasing.json
-.\.venv-cpu\Scripts\python.exe scripts/build_revision_assets.py
-.\.venv-cpu\Scripts\python.exe scripts/build_revision_assets.py --reproduce
 .\.venv-cpu\Scripts\python.exe scripts/validate_template_provenance.py
 ```
 
-Choose fresh output destinations for every reproduction. The frozen source outputs remain unchanged. Asset regeneration writes current display files and their lineage registry; run it in a copied extraction if preserving the unpacked archive byte for byte. PDF compilation is a separate step described in [build_paper.md](../scripts/build_paper.md).
+Choose fresh output destinations for every reproduction. The frozen source outputs remain unchanged. PDF compilation is a separate step described in [build_paper.md](../scripts/build_paper.md). One test of `tests/test_language_groups.py` is skipped unless `sentencepiece` is installed; version 0.2.0, the one pinned in `requirements-gpu.txt`, works.
+
+### October 3 reporting workflow
+
+`scripts/build_revision_assets.py` is the preserved October 3 reporting workflow (version `2026-10-03-v2`). It has no output-directory option and overwrites files in place: `paper/arxiv_abstract.txt`, `paper/tables_revision/paired_results.tex` and `revision_facts.tex`, ten October figure files, `analysis/manuscript_revision/results/2026-10-03-v2/` and `paper/figures_revision/lineage.json`. Run it only in a separate checkout of the tag `manuscript-2026-10-04-polish`, never in a working tree of the current revision. Current displays come from `scripts/build_nhsjs_revision_assets.py`.
+
+```powershell
+.\.venv-cpu\Scripts\python.exe scripts/build_revision_assets.py
+.\.venv-cpu\Scripts\python.exe scripts/build_revision_assets.py --reproduce
+```
 
 The current reporting layer, version `2026-10-03-v2`, in `analysis/manuscript_revision` preserves the original mean-primary protocol and adds a separately versioned descriptive presentation. `--reproduce` regenerates the canonical, paired, influence, numerical and aliasing families into fresh temporary directories and records byte comparisons for all 36 scientific outputs. Its report derives all eight cases, whole-episode bootstrap intervals, positive-change shares, overshoots, tail decomposition and episode-omission signs. Ordinary refresh validates the reproduction receipt without rerunning an unchanged analysis. The numerical display keeps IG and path-gradient results separate. Neither route executes a model.
 
