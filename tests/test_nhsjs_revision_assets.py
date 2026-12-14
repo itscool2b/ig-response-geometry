@@ -4,6 +4,7 @@ import io
 from pathlib import Path
 import runpy
 import json
+import re
 import pytest
 
 
@@ -47,7 +48,7 @@ def test_primary_display_has_seven_contrasts_not_rounded_duplicates(tmp_path):
     original=module['POPULATIONS']['r1_original_offline_summary']
     assert original['contexts']==12 and original['episodes']==6 and original['completed_arms']==72
     assert len(original['modality_target_rows'])==6
-    assert 'not the mixed-task qualification sample' in (tmp_path/'r1_diagnostics.tex').read_text(encoding='utf-8')
+    assert 'differ from the mixed-task qualification sample above' in (tmp_path/'r1_diagnostics.tex').read_text(encoding='utf-8')
     for path in tmp_path.glob("*.tex"):
         assert b"\r" not in path.read_bytes(), "Generated hash-bound files must use portable LF bytes"
         table_source=path.read_text(encoding='utf-8')
@@ -74,7 +75,7 @@ def test_replication_continuation_retains_saved_contrasts_and_original_twenty_ce
     module["tables"](tmp_path)
     content = (tmp_path / 'r1_all_methods.tex').read_bytes()
     original = content.split(b'\\end{longtable}\n', 1)[0] + b'\\end{longtable}\n'
-    assert hashlib.sha256(original).hexdigest() == '20045a6a27629c71ba7e5466b567260a93c0a47b22ee67be25d16901df05fcfc'
+    assert hashlib.sha256(original).hexdigest() == '118130799af04e495e9aecb885d701a7e06b922fdc8fd30e25285dc13e0c9208'
     metadata = module['POPULATIONS']['r1_replication_contrasts']
     assert metadata['episodes'] == {'S': 30, 'B1': 40}
     assert metadata['alpha'] == .05 and metadata['multiple_testing_adjustment'] is None
@@ -90,7 +91,8 @@ def test_replication_continuation_retains_saved_contrasts_and_original_twenty_ce
         assert r['role'] == 'replication, descriptive 95%'
         assert r['modality'] == 'vision' and r['direction'] == 'deletion'
         assert r['excluded_episodes'] == '0'
-        assert number(r['estimate']) + ' & ' + interval(r['percentile_lo'], r['percentile_hi']) + ' & ' + interval(r['bca_lo'], r['bca_hi']) in continuation
+        assert (number(r['estimate']) + r' & \mbox{' + interval(r['percentile_lo'], r['percentile_hi']) + r'} & \mbox{'
+                + interval(r['bca_lo'], r['bca_hi']) + '}') in continuation
     assert float(actual['S', 'P5']['percentile_hi']) < 0
     assert float(actual['S', 'P6']['percentile_hi']) < 0
     assert float(actual['B1', 'P5']['percentile_lo']) < 0 < float(actual['B1', 'P5']['percentile_hi'])
@@ -103,6 +105,73 @@ def test_replication_continuation_retains_saved_contrasts_and_original_twenty_ce
     assert continuation.count('PickCube 1B (40) &') == 6
     assert 'positive values favor the first method' in continuation
     assert 'includes it with BCa' in continuation
+
+
+def test_interval_sensitivity_table_reports_registered_intervals_and_simulated_coverage(tmp_path):
+    from scripts.nhsjs_audit_displays import interval, number
+
+    module = runpy.run_path(str(ROOT / "scripts/build_nhsjs_revision_assets.py"))
+    module["tables"](tmp_path)
+    content = (tmp_path / 'r1_interval_sensitivity.tex').read_text(encoding='utf-8')
+    assert content == (ROOT / 'paper/tables_revision/r1_interval_sensitivity.tex').read_text(encoding='utf-8')
+    first, continuation = content.split('\\end{longtable}\n', 1)
+    assert first.count(r'\caption{') == 1 and r'\label{tab:r1-interval-sensitivity}' in first
+    assert continuation.count(r'\caption*') == 1 and r'\label{' not in continuation
+    assert continuation.count(r'\noalign{\addtocounter{table}{-1}}') == 1
+
+    def body(part):
+        return [line for line in part.split('\\bottomrule\\endfoot\n', 1)[1].splitlines() if line.endswith(r'\\')]
+
+    assert len(body(first)) == 8 and len(body(continuation)) == 46
+    # A group heading covers all six columns and a coverage label the first two. Such a cell counts as its
+    # text followed by empty cells, so every row still has six cells.
+    heading = r'\multicolumn{6}{@{}l@{}}{'
+    label = (r'\multicolumn{2}{@{}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}'
+             r'p{\dimexpr 0.1415\linewidth-4.25pt+0.0981\linewidth-2.94pt+6pt\relax}}{')
+
+    def cells(line):
+        parts = line[:-len(r' \\')].split(' & ')
+        for prefix, covered in ((heading, 6), (label, 2)):
+            if parts[0].startswith(prefix):
+                assert parts[0].endswith('}')
+                parts[:1] = [parts[0][len(prefix):-1], *[''] * (covered - 1)]
+        return parts
+
+    rows = [cells(line) for line in body(first) + body(continuation)]
+    assert all(len(row) == 6 for row in rows)
+    assert [row[0] for row in rows if not any(row[1:])] == [
+        'Replication contrasts, StackCube 170M (30)', 'Replication contrasts, PickCube 1B (40)',
+        'Top-two gaps, PickCube 1B vision (40)', 'Top-two gaps, PickCube 170M language (60)',
+        'Top-two gaps, PickCube 170M state (60)', 'Top-two gaps, PickCube 170M vision (60)',
+        'Top-two gaps, StackCube 170M vision (30)']
+    assert [sum(line.startswith(heading) for line in body(part)) for part in (first, continuation)] == [0, 7]
+    assert [sum(line.startswith(label) for line in body(part)) for part in (first, continuation)] == [1, 5]
+    # No heading is the last row on a page, and the first heading keeps three rows with it under the column header.
+    lines = continuation.split('\\bottomrule\\endfoot\n', 1)[1].splitlines()
+    assert all(lines[i + 1] == r'\nopagebreak' for i, line in enumerate(lines) if line.startswith(heading))
+    assert lines[0].startswith(heading) and lines[1:6:2] == [r'\nopagebreak'] * 3
+    methods = ('percentile', 'bca', 't')
+    with (ROOT / 'analysis/manuscript_revision/nhsjs_r1/inputs/contrasts.csv').open(encoding='utf-8', newline='') as handle:
+        source = [r for r in csv.DictReader(handle) if r['metric'] == 'normalized_auc' and r['modality'] == 'vision'
+                  and r['direction'] == 'deletion' and r['bank'] in ('P', 'S', 'B1') and r['id'] in {f'P{i}' for i in range(1, 8)}]
+    assert sorted((r['bank'], r['id']) for r in source) == sorted((bank, f'P{i}') for bank in ('P', 'S', 'B1') for i in range(1, 8))
+    for r in source:
+        cells = ' & '.join([number(r['estimate']), *[interval(r[f'{m}_lo'], r[f'{m}_hi']) for m in methods],
+                            str(int(r['extreme_episodes']))]) + r' \\'
+        assert sum(line.endswith(' & ' + cells) for line in body(first if r['bank'] == 'P' else continuation)) >= 1
+    # The coverage rows repeat the simulation that was recorded before the outcomes were examined.
+    record = json.loads((ROOT / 'analysis/revision_gpu/v1/results/coverage-realized-before-unblinding.json').read_text())['results']
+    scenarios = ('normal', 'student_t3', 'lognormal_skew', 'rare_extreme_negative', 'two_point_outlier')
+    coverage = [row for row in rows if row[0].startswith('Simulated coverage')]
+    assert [row[0] for row in coverage] == [
+        f'Simulated coverage (\\%), {episodes} episodes, {level}\\%'
+        for episodes, level in ((60, '99.29'), (30, '95'), (40, '95'), (40, '98.75'), (60, '98.75'), (30, '98.75'))]
+    alpha = {'99.29': .05 / 7, '95': .05, '98.75': .05 / 4}
+    for row in coverage:
+        episodes, level = re.fullmatch(r'Simulated coverage \(\\%\), (\d+) episodes, ([\d.]+)\\%', row[0]).groups()
+        assert row[1] == row[5] == ''
+        assert row[2:5] == [' / '.join(f"{100 * record[f'{s}/n{episodes}'][f'{m}/{alpha[level]:.6f}']['coverage']:.2f}"
+                                       for s in scenarios) for m in methods]
 
 
 def test_full_saved_zoom_counts_and_new_success_intervals_are_retained():
@@ -160,3 +229,30 @@ def test_r1_asset_validation_rejects_changed_or_escaped_sources(tmp_path, monkey
     path.write_text(json.dumps(record))
     with pytest.raises(RuntimeError, match="outside the repository"):
         validate_revision_assets(tmp_path)
+
+
+def test_builder_treats_a_relative_output_folder_like_its_absolute_path(tmp_path, monkeypatch):
+    module = runpy.run_path(str(ROOT / "scripts/build_nhsjs_revision_assets.py"))
+    scope = module["build"].__globals__
+    root = tmp_path.resolve()
+
+    class Displays:
+        def __getattr__(self, name):
+            def write(out):
+                if name == "tables":
+                    (out / "r1_stub.tex").write_text("stub\n", encoding="utf-8")
+            return write
+
+    (root / "manifest.json").write_text('{"inputs": {}}', encoding="utf-8")
+    for name, value in {"ROOT": root, "INPUTS": root, "source": lambda path: path, "digest": lambda path: "0" * 64,
+                        "style": lambda: None, "numerics": lambda out: None, "audit_displays": Displays}.items():
+        monkeypatch.setitem(scope, name, value)
+    monkeypatch.chdir(root)
+    scope["build"](Path("runs/relative/figures"), Path("runs/relative/tables"))
+    scope["build"](root / "runs/absolute/figures", root / "runs/absolute/tables")
+    relative = json.loads((root / "runs/relative/figures/r1_lineage.json").read_text(encoding="utf-8"))
+    absolute = json.loads((root / "runs/absolute/figures/r1_lineage.json").read_text(encoding="utf-8"))
+    assert list(relative["outputs_sha256"]) == ["runs/relative/tables/r1_stub.tex"]
+    assert list(absolute["outputs_sha256"]) == ["runs/absolute/tables/r1_stub.tex"]
+    assert {key: value for key, value in relative.items() if key != "outputs_sha256"} == {
+        key: value for key, value in absolute.items() if key != "outputs_sha256"}

@@ -27,6 +27,17 @@ def write_tree(root, files):
         path.write_bytes(data)
 
 
+# A made-up term for the private term file of the anonymity scans. It names nothing real.
+PRIVATE_TERM = "samplehiddenterm"
+
+
+def terms_file(folder, *lines):
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / "terms.txt"
+    path.write_text("# terms of a test\n" + "".join(line + "\n" for line in lines), encoding="utf-8")
+    return path
+
+
 @pytest.mark.skipif(subprocess.run(["git", "rev-parse", "--verify", "-q", "nhsjs-r1-3^{commit}"],
                                    capture_output=True).returncode != 0, reason="frozen tag nhsjs-r1-3 not present")
 def test_regeneration_code_holds_the_pinned_sources_and_is_deterministic(tmp_path):
@@ -95,14 +106,22 @@ def test_reviewer_archive_keeps_worker_logs_and_failures_and_scans_every_encodin
                                                              "P/e0000-c002/attempts/bf16-2/\tinterrupted, empty\n")
     assert report["attempt_failures"] == 1
     cases = {"latin1.bin": "caf\xe9 Bajpai".encode("latin-1"), "path.json": b'{"cwd": "/Users/someone/project"}',
-             "token.txt": b"contact: secret-token-7", "utf16.txt": "Windermere".encode("utf-16-le"),
+             "token.txt": b"contact: secret-token-7", "utf16.txt": PRIVATE_TERM.title().encode("utf-16-le"),
              "bajpai-notes.json": b"{}"}
+    # One case each for the built-in terms (content and file name), a personal path, an --identifier
+    # token and a term of the private term file.
+    terms = terms_file(tmp_path / "terms", PRIVATE_TERM.upper() + "  # matched without regard to case")
     for k, (name, data) in enumerate(cases.items()):
         write_tree(tmp_path / f"identity{k}", {name: data})
         with pytest.raises(ValueError, match="Identifying text"):
             archive.build(tmp_path / f"bad{k}", **dict(kwargs, identity=tmp_path / f"identity{k}"),
-                          identifiers=["SECRET-token-7"])
+                          identifiers=["SECRET-token-7"], private_terms_file=terms)
         assert not (tmp_path / f"bad{k}").exists()
+    # The UTF-16 case is refused because of the term file alone: with an empty term file it passes.
+    utf16 = list(cases).index("utf16.txt")
+    report = archive.build(tmp_path / "other-terms", **dict(kwargs, identity=tmp_path / f"identity{utf16}"),
+                           identifiers=["SECRET-token-7"], private_terms_file=terms_file(tmp_path / "empty"))
+    assert report["private_terms"] == "private term file used: 0 terms"
     write_tree(tmp_path / "identity-pod", {"pod.json": b'{"cwd": "/workspace/nhsjs", "home": "/root/.cache"}'})
     archive.build(tmp_path / "pod-ok", **dict(kwargs, identity=tmp_path / "identity-pod"))
 
@@ -170,10 +189,11 @@ def test_reviewer_archive_rejects_invalid_completion_bindings(tmp_path, include_
 def test_complete_anonymous_archive_checks_attempt_data_without_rewriting_it(tmp_path):
     from scripts import build_reviewer_archive as archive
     kwargs = reviewer_inputs(tmp_path)
-    private = b"Windermere in an interrupted file"
+    private = PRIVATE_TERM.title().encode() + b" in an interrupted file"
     write_tree(tmp_path / "runs/P/e0000-c001/attempts/interrupted", {"partial.pt": private})
     with pytest.raises(ValueError, match="Identifying text"):
-        archive.build(tmp_path / "bad", **kwargs, include_raw_runs=True, anonymous=True)
+        archive.build(tmp_path / "bad", **kwargs, include_raw_runs=True, anonymous=True,
+                      private_terms_file=terms_file(tmp_path / "terms", PRIVATE_TERM))
     assert not (tmp_path / "bad").exists()
     assert (tmp_path / "runs/P/e0000-c001/attempts/interrupted/partial.pt").read_bytes() == private
 
@@ -244,14 +264,53 @@ def test_stored_tensor_privacy_scan_keeps_raw_and_utf16_matches_across_chunks(tm
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_STORED) as output:
         output.writestr("tensor/data.pkl", b"metadata")
         output.writestr("tensor/data/0", b"x" * 63 + b"Bajpai" + b"x" * 63
-                        + "Windermere".encode("utf-16-le") + b"x" * 63 + b"/Users/someone/project")
-    assert archive.stored_zip_hits(path, ["bajpai", "windermere"], chunk_size=4) == [
-        "bajpai", "personal machine path", "windermere"]
+                        + PRIVATE_TERM.title().encode("utf-16-le") + b"x" * 63 + b"/Users/someone/project")
+    assert archive.stored_zip_hits(path, ["bajpai", PRIVATE_TERM], chunk_size=4) == [
+        "bajpai", "personal machine path", PRIVATE_TERM]
     compressed = tmp_path / "compressed.zip"
     with zipfile.ZipFile(compressed, "w", compression=zipfile.ZIP_DEFLATED) as output:
         output.writestr("secret.txt", b"Bajpai")
     assert archive.stored_zip_hits(compressed, ["bajpai"], chunk_size=4) is None
     assert archive.stored_zip_hits(path, ['非公開'], chunk_size=4) == ['personal machine path']
+
+
+def test_private_terms_come_from_an_optional_file_outside_the_shared_source(tmp_path, monkeypatch):
+    from scripts import build_reviewer_archive as archive
+    from scripts import package_research_supplement as package
+    # The built-in terms are public anyway: the parts of the author's name and the deposit word.
+    assert package.ANONYMOUS_TOKENS == ("arjun", "bajpai", "zenodo")
+    # The fixed location lies in the part of the tree that the public repository does not carry.
+    assert package.PRIVATE_TERMS_FILE.startswith("docs/nhsjs-revision/")
+    assert not package.PRIVATE_TERMS_FILE.startswith(("docs/nhsjs-revision/protocols/", "docs/nhsjs-revision/regeneration/"))
+    # A checkout without the file scans with the built-in terms and says so.
+    checkout = tmp_path / "checkout"
+    assert package.load_private_terms(checkout) == ((), "no private term file used")
+    fixed = checkout / package.PRIVATE_TERMS_FILE
+    fixed.parent.mkdir(parents=True)
+    fixed.write_text("# a comment line\n\n  " + PRIVATE_TERM.upper() + "   # a trailing comment\n" + PRIVATE_TERM
+                     + "\nsecond term\n", encoding="utf-8")
+    assert package.load_private_terms(checkout) == ((PRIVATE_TERM, "second term"), "private term file used: 2 terms")
+    # A path that is given replaces the fixed location and must exist.
+    assert package.load_private_terms(checkout, terms_file(tmp_path / "given", PRIVATE_TERM)) == (
+        (PRIVATE_TERM,), "private term file used: 1 term")
+    with pytest.raises(ValueError, match="Private term file not found"):
+        package.load_private_terms(checkout, tmp_path / "missing.txt")
+    # The reviewer archive reads the fixed location of its own checkout when no path is given.
+    kwargs = reviewer_inputs(tmp_path / "inputs")
+    planted = dict(kwargs, identity=tmp_path / "planted")
+    write_tree(tmp_path / "planted", {"pod.json": b'{"site": "%s"}' % PRIVATE_TERM.title().encode()})
+    monkeypatch.setattr(archive, "ROOT", checkout)
+    with pytest.raises(ValueError, match="Identifying text"):
+        archive.build(tmp_path / "refused", **planted, anonymous=True)
+    assert not (tmp_path / "refused").exists()
+    assert archive.build(tmp_path / "clean", **kwargs, anonymous=True)["private_terms"] == "private term file used: 2 terms"
+    monkeypatch.setattr(archive, "ROOT", tmp_path / "public-checkout")
+    report = archive.build(tmp_path / "no-file", **planted, anonymous=True)
+    assert report["private_terms"] == "no private term file used"
+    # A term file has no meaning for an archive that is not scanned.
+    assert "private_terms" not in archive.build(tmp_path / "identified", **kwargs)
+    with pytest.raises(ValueError, match="anonymous archives only"):
+        archive.build(tmp_path / "unscanned", **kwargs, private_terms_file=fixed)
 
 
 def test_public_tokenizer_build_path_exception_requires_exact_upstream_bytes(tmp_path):

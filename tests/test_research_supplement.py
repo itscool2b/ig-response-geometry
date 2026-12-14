@@ -25,7 +25,7 @@ def test_current_release_retains_document_closure_and_scientific_payload():
     assert 'paper/tables_revision/baseline.tex' in omitted
     assert 'paper/figures_revision/response_geometry.pdf' in omitted
     lineage = json.loads(kept['paper/figures_revision/r1_lineage.json'])
-    assert len(lineage['outputs_sha256']) == 24
+    assert len(lineage['outputs_sha256']) == 25
     for name, expected in lineage['outputs_sha256'].items():
         assert hashlib.sha256(kept[name]).hexdigest() == expected
     assert kept['paper/supplementary_derivations.tex'] == contents['paper/supplementary_derivations.tex']
@@ -235,6 +235,29 @@ def test_private_candidate_scan_reads_paths_utf16_compressed_chunks_nested_zips_
     for name,data in planted.items():
         with pytest.raises(ValueError,match="identifying text"):
             package.anonymous_candidate(dict(clean,**{name:data}),[])
+
+
+def test_private_terms_extend_the_anonymous_scan_without_standing_in_the_shared_source(tmp_path):
+    term = "samplehiddenterm"  # made up; it names nothing real
+    paper=b"\\author{\\name Arjun Bajpai\n\\addr Independent Researcher}\nScientific body.\n"
+    clean={"LICENSE":b"MIT License\nCopyright (c) 2026 Arjun Bajpai\n","paper/paper.tex":paper,
+        "README.md":b"The sole current author is Arjun Bajpai.\n`CITATION.cff` identifies the deposit.\nRecipe.\n",
+        "paper/figures_revision/lineage.json":json.dumps({"manuscript_source_sha256":package.digest(paper)}).encode()}
+    planted={"notes/visit.txt":("Recorded at "+term.title()).encode("utf-16-le"),"data/"+term+".json":b"{}"}
+    for name,data in planted.items():
+        candidate=dict(clean,**{name:data})
+        package.anonymous_candidate(candidate,[])  # the built-in terms do not know the term
+        with pytest.raises(ValueError,match="Known identifying text remains in the private anonymous candidate"):
+            package.anonymous_candidate(candidate,[],private_terms=(term.upper(),))
+    result,audit=package.anonymous_candidate(clean,[],private_terms=(term,"bajpai"))
+    assert audit["private_term_count"]==2 and audit["anonymous_token_count"]==len(package.ANONYMOUS_TOKENS)+1
+    assert package.anonymous_candidate(clean,[])[1]["private_term_count"]==0
+    # The packager reads the term file for anonymous packages only and never guesses a missing one.
+    with pytest.raises(ValueError,match="anonymous packages only"):
+        package.build(tmp_path,"HEAD",tmp_path/"draft",private_terms_file=tmp_path/"terms.txt")
+    with pytest.raises(ValueError,match="Private term file not found"):
+        package.build(tmp_path/"checkout","HEAD",tmp_path/"candidate",private_anonymous_candidate=True,
+                      private_terms_file=tmp_path/"terms.txt")
 
 
 def test_private_candidate_cannot_be_written_inside_public_repository(tmp_path):

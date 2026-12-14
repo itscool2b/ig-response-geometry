@@ -21,15 +21,19 @@ Layout under OUT:
   MANIFEST.sha256 every file above
 
 With --anonymous every file's path and bytes are scanned for the research-supplement packager's
-identifiers and anonymous-candidate tokens, any --identifier token and personal machine paths
+identifiers and anonymous-candidate terms (the author's name, account and repository names and
+the deposit records), the terms of a private term file when one is present, any --identifier
+token and personal machine paths
 (/Users/<name>/, /home/<name>/, C:\\Users\\), through the packager's identity_views: raw and
 NUL-stripped bytes, gzip and compressed zip members, zlib streams of binaries, and PDF drawn text.
 /workspace and /root are the pod mounts every RunPod container has and are not flagged. Any hit
-stops the build and removes the partial output.
+stops the build and removes the partial output. The private term file holds one term per line.
+It is read from --private-terms-file or, without that option, from the packager's fixed private
+location when it exists there; the report says whether a term file was used.
 
 Usage: python scripts/build_reviewer_archive.py --results DIR --runs DIR --identity DIR
          [--collection NAME=DIR ...] [--kit DIR] [--include-raw-runs]
-         [--anonymous [--identifier TOKEN ...]] --out DIR
+         [--anonymous [--identifier TOKEN ...] [--private-terms-file FILE]] --out DIR
 """
 import argparse
 import hashlib
@@ -43,7 +47,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.package_research_supplement import (  # noqa: E402
-    ANONYMOUS_TOKENS, IDENTIFIERS, audit_tokens, identity_views, pdf_reader_available,
+    ANONYMOUS_TOKENS, IDENTIFIERS, audit_tokens, identity_views, load_private_terms, pdf_reader_available,
 )
 from scripts.reproduce_reviewer_archive import member, extract_code  # noqa: E402
 
@@ -349,7 +353,11 @@ def add_reproduction(out, code, coverage):
 
 
 def build(out, *, results, runs, identity, collections=(), kit=None, anonymous=False, identifiers=(),
-          sources=SOURCES, include_raw_runs=False, reproduction_code=None, coverage=(), mathematical_supplement=None):
+          sources=SOURCES, include_raw_runs=False, reproduction_code=None, coverage=(), mathematical_supplement=None,
+          private_terms_file=None):
+    if private_terms_file is not None and not anonymous:
+        raise ValueError("A private term file applies to anonymous archives only")
+    private_terms, private_terms_note = load_private_terms(ROOT, private_terms_file) if anonymous else ((), None)
     out = reject_aliases(out)
     if out.exists():
         raise FileExistsError(out)
@@ -437,7 +445,7 @@ def build(out, *, results, runs, identity, collections=(), kit=None, anonymous=F
                        "to the original volume are unnecessary.\n")
         (out / "README.md").write_text(readme, encoding="utf-8", newline="\n")
         if anonymous:
-            hits = identifying_hits(out, identifiers)
+            hits = identifying_hits(out, [*identifiers, *private_terms])
             if hits:
                 raise ValueError(f"Identifying text in the anonymous archive ({len(hits)} files): {hits[:10]}")
         files = sorted(p for p in out.rglob("*") if p.is_file())
@@ -448,7 +456,8 @@ def build(out, *, results, runs, identity, collections=(), kit=None, anonymous=F
         raise
     return dict(files=len(files), bytes=sum(p.stat().st_size for p in files), tensors_listed=tensors,
                 attempt_failures=failures, raw_runs_included=include_raw_runs,
-                tensors_included=tensors if include_raw_runs else 0)
+                tensors_included=tensors if include_raw_runs else 0,
+                **({"private_terms": private_terms_note} if anonymous else {}))
 
 
 def main():
@@ -463,6 +472,8 @@ def main():
                         help="Include and authenticate the complete runs tree, including tensors and all attempts")
     parser.add_argument("--identifier", action="append", default=[],
                         help="extra token the anonymous scan must not find (case-insensitive)")
+    parser.add_argument("--private-terms-file",
+                        help="private term file for the anonymous scan: one term per line, # starts a comment")
     parser.add_argument("--reproduction-code", help="Verified research supplement ZIP for a self-contained registered-analysis replay")
     parser.add_argument("--coverage", action="append", default=[], help="Frozen coverage JSON override, authenticated by the result manifest")
     parser.add_argument("--mathematical-supplement", help="Standalone mathematical supplement PDF or TeX source")
@@ -473,7 +484,8 @@ def main():
                            collections=collections, kit=args.kit, anonymous=args.anonymous,
                            identifiers=args.identifier, include_raw_runs=args.include_raw_runs,
                            reproduction_code=args.reproduction_code, coverage=args.coverage,
-                           mathematical_supplement=args.mathematical_supplement)))
+                           mathematical_supplement=args.mathematical_supplement,
+                           private_terms_file=args.private_terms_file)))
 
 
 if __name__ == "__main__":

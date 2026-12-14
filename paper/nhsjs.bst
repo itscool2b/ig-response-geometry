@@ -38,7 +38,7 @@ FUNCTION {output.entry}
   journal empty$
     { booktitle empty$
         { publisher empty$ { "" } { publisher } if$ }
-        { booktitle }
+        { "In~" write$ booktitle }
       if$
     }
     { journal }
@@ -49,21 +49,19 @@ FUNCTION {output.entry}
   if$
   volume empty$
     { }
-    { "Vol. \textbf{" write$ volume write$ "}" write$
-      number empty$ { } { "(" write$ number write$ ")" write$ } if$
-      ", " write$
-    }
+    { "Vol.~\textbf{" write$ volume write$ "}, " write$ }
   if$
   pages empty$
     { }
-    { "pg. " write$ pages write$ ", " write$ }
+    { "pg.~" write$ pages write$ ", " write$ }
   if$
   year empty$ { } { year write$ } if$
   doi empty$
-    { url empty$ { "." write$ } { ", \url{" write$ url write$ "}." write$ } if$ }
-    { ", \url{https://doi.org/" write$ doi write$ "}." write$ }
+    { url empty$ { } { ", \url{" write$ url write$ "}" write$ } if$ }
+    { ", \url{https://doi.org/" write$ doi write$ "}" write$ }
   if$
-  urldate empty$ { } { " (accessed " write$ urldate write$ ")." write$ } if$
+  urldate empty$ { } { " (accessed " write$ urldate write$ ")" write$ } if$
+  "." write$
   note empty$ { } { " " write$ note add.period$ write$ } if$
   newline$
 }
