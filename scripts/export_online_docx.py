@@ -240,7 +240,7 @@ def format_author_block(paragraph):
     author.add_run("1").font.superscript = True
     author.add_run("*").font.superscript = True
     affiliation.add_run("1").font.superscript = True
-    affiliation.add_run("Windermere Preparatory School, Windermere, Florida, United States")
+    affiliation.add_run("Independent Researcher")
     paragraph.clear()
     paragraph.add_run("*").font.superscript = True
     paragraph.add_run("Corresponding author: arjunbajpai2009@gmail.com").font.superscript = False

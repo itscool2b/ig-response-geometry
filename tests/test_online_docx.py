@@ -113,7 +113,7 @@ def test_author_affiliation_and_correspondence_are_native_paragraphs():
     doc = docx.Document()
     paragraph = doc.add_paragraph("old author block")
     format_author_block(paragraph)
-    assert [p.text for p in doc.paragraphs] == ["Arjun Bajpai1*", "1Windermere Preparatory School, Windermere, Florida, United States", "*Corresponding author: arjunbajpai2009@gmail.com"]
+    assert [p.text for p in doc.paragraphs] == ["Arjun Bajpai1*", "1Independent Researcher", "*Corresponding author: arjunbajpai2009@gmail.com"]
     assert not paragraph._p.xpath(".//w:br")
     assert doc.paragraphs[0].runs[-2].font.superscript
     assert doc.paragraphs[0].runs[-1].font.superscript
