@@ -43,8 +43,10 @@ paper_ijcai26.zip
 # and must never be swept into this repository by a bulk add.
 notes/
 report/
+release/
 archive/
 .claude/
+.cursor/
 .playwright-mcp/
 CLAUDE.md
 AGENTS.md
