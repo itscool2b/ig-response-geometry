@@ -30,7 +30,8 @@ TABLE_FILES = frozenset('tables_revision/' + name + '.tex' for name in
                          'revision_facts', 'paired_results', 'r1_experiments', 'r1_identities',
                          'r1_saved_summary', 'r1_methods_summary'))
 TABLE_FILES |= frozenset('tables_revision/' + name + '.tex' for name in
-                         ('r1_all_methods', 'r1_calibration', 'r1_diagnostics', 'r1_success_summary', 'r1_stability', 'r1_estimators'))
+                         ('r1_all_methods', 'r1_calibration', 'r1_diagnostics', 'r1_success_summary', 'r1_stability', 'r1_estimators',
+                          'r1_interval_sensitivity'))
 FIGURE_FILES = frozenset({'figures_revision/response_geometry.pdf',
                           'figures_revision/solver_endpoint.pdf',
                           *(f'figures_revision/{name}.pdf' for name in

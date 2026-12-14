@@ -68,7 +68,8 @@ def style():
 
 def save(fig, out, name):
     for extension in ("pdf", "png"):
-        kwargs = {"metadata": {"CreationDate": None, "ModDate": None}} if extension == "pdf" else {"dpi": 300}
+        # Rasterized layers of the PDF figures are embedded at the same 300 dpi as the PNG twins.
+        kwargs = {"metadata": {"CreationDate": None, "ModDate": None}, "dpi": 300} if extension == "pdf" else {"dpi": 300}
         fig.savefig(out / f"{name}.{extension}", **kwargs)
     plt.close(fig)
 
@@ -82,7 +83,7 @@ def numerics(out):
             match=re.fullmatch(r'(A[012])([TEMm])(\d+)',candidate)
             if match: comparisons.append(dict(r,arm=match[1],rule=match[2],budget=float(match[3])))
     fig,axes=plt.subplots(2,2,figsize=(5.85,4.7),layout='constrained'); details={}
-    for i,(data,field,title) in enumerate(((residual,'relative_residual','Median completeness gap (%)'),
+    for i,(data,field,title) in enumerate(((residual,'relative_residual','Median completeness\nresidual (%)'),
                                           (comparisons,'relative_l1','Median relative L1 difference'))):
         subset=[r for r in data if r['bank']=='P' and r['modality']=='vision']
         fp32={r['context'] for r in subset if r['arm']=='A2'}
@@ -136,6 +137,8 @@ def tables(out):
 
 
 def build(figures, tables_out):
+    # A relative output folder inside the checkout is the same folder as its absolute path.
+    figures, tables_out = Path(figures).resolve(), Path(tables_out).resolve()
     USED.clear(); POPULATIONS.clear()
     for path in ('analysis/revision/response_geometry_theory.py', 'analysis/revision_gpu/v1/figures.py',
                  'scripts/nhsjs_audit_displays.py'):

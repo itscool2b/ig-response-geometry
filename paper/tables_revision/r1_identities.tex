@@ -1,168 +1,179 @@
-\setlength{\tabcolsep}{2pt}
-\begin{longtable}{p{0.290\linewidth} p{0.120\linewidth} p{0.120\linewidth} p{0.130\linewidth} p{0.130\linewidth} p{0.130\linewidth}}
-\caption{\textbf{Component identity status for the main saved and new groups.} Recorded means captured during that experiment; recovered means reconstructed from dated evidence; inferred means supported but not established; unknown means unavailable. Recovery does not imply a runtime hash. Full values and all 12 population inventories accompany the public source projection. Saved checkpoint and encoder files can be recovered, while most runtime versions remain unknown. New runtime entries include incomplete host captures and do not establish every host individually.}\label{tab:r1-identities}\\
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.4064\linewidth-12.19pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1187\linewidth-3.56pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1187\linewidth-3.56pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1187\linewidth-3.56pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1187\linewidth-3.56pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1187\linewidth-3.56pt\relax}@{}}
+\caption{\textbf{Component identity status for the main saved and new groups.} Recorded means captured during that experiment; recovered means reconstructed from dated evidence; inferred means supported but not established; unknown means unavailable. Recovery does not imply a runtime hash. The policy input row states whether the inputs were retained. The seven saved populations retain step records and scored curves only. The public source files include full values and all 12 population inventories. Saved checkpoint and encoder files can be recovered, while most runtime versions remain unknown. New runtime entries include incomplete host captures and do not establish every host individually.}\label{tab:r1-identities}\\
 \toprule
 \textbf{Component} & \textbf{Saved Q} & \textbf{Saved N} & \textbf{New 170M PickCube} & \textbf{New 1B PickCube} & \textbf{New 170M StackCube} \\
 \midrule\endfirsthead
+\multicolumn{6}{@{}l@{}}{\normalsize\textbf{Table~\thetable\ (continued)}}\\[2pt]
 \toprule
 \textbf{Component} & \textbf{Saved Q} & \textbf{Saved N} & \textbf{New 170M PickCube} & \textbf{New 1B PickCube} & \textbf{New 170M StackCube} \\
 \midrule\endhead
 \bottomrule\endfoot
-model repository & recovered & recovered & recorded & recorded & recorded \\
-model revision & recovered & recovered & recorded & recorded & recorded \\
-model weight file and sha256 & recovered & recovered & recorded & recorded & recorded \\
-rdt upstream code commit & recovered & recovered & recorded & recorded & recorded \\
-model config & recovered & recovered & recorded & recorded & recorded \\
-vision encoder & recovered & recovered & recorded & recorded & recorded \\
-vision preprocessor & recovered & recovered & inferred & inferred & inferred \\
-language encoder or embedding source & inferred & recovered & recorded & recorded & recorded \\
-language baseline & inferred & recovered & recorded & recorded & recorded \\
-language positions & recovered & recovered & recorded & recorded & recorded \\
-adaptor identity & recovered & recovered & recorded & recorded & recorded \\
-simulator package versions & unknown & unknown & inferred & inferred & inferred \\
-task & recorded & recorded & recorded & recorded & recorded \\
-control mode & recovered & recovered & recorded & recorded & recorded \\
-action subsampling & recovered & recovered & recorded & recorded & recorded \\
-episode horizon & recorded & recorded & recorded & recorded & recorded \\
-environment reset seeds & recorded & recorded & recorded & recorded & recorded \\
-camera observation pipeline and image size & recovered & recovered & recorded & recorded & recorded \\
-proprioception preprocessing & recovered & recovered & recorded & recorded & recorded \\
-diffusion sampler & recovered & recovered & recorded & recorded & recorded \\
-solver steps & recorded & recovered & recorded & recorded & recorded \\
-noise policy & recovered & recovered & recorded & recorded & recorded \\
-precision dtype & recovered & recovered & recorded & recorded & recorded \\
-runtime determinism settings & recovered & recovered & recorded & recorded & recorded \\
-ig estimator & recovered & recovered & recorded & recorded & recorded \\
-ig budget & inferred & recovered & recorded & recorded & recorded \\
-ig target & recorded & recorded & recorded & recorded & recorded \\
-nonfinite gradient handling & recovered & recovered & recorded & recorded & recorded \\
-stored scoring response & recorded & recorded & recorded & recorded & recorded \\
-intervention schedule and count rule & recovered & recovered & recorded & recorded & recorded \\
-sw python & inferred & unknown & inferred & inferred & inferred \\
-sw torch & inferred & recovered & inferred & inferred & inferred \\
-sw numpy & unknown & unknown & inferred & inferred & inferred \\
-sw diffusers & unknown & unknown & inferred & inferred & inferred \\
-sw transformers & unknown & unknown & inferred & inferred & inferred \\
-sw mani skill & unknown & unknown & inferred & inferred & inferred \\
-sw sapien & unknown & unknown & inferred & inferred & inferred \\
-hardware & inferred & recovered & recorded & recorded & recorded \\
-project code version & inferred & inferred & recorded & recorded & recorded \\
-preserved inputs & recorded & recorded & recorded & recorded & recorded \\
+Model repository & recovered & recovered & recorded & recorded & recorded \\
+Model revision & recovered & recovered & recorded & recorded & recorded \\
+Model weights and SHA-256 hash & recovered & recovered & recorded & recorded & recorded \\
+Upstream RDT code commit & recovered & recovered & recorded & recorded & recorded \\
+Model configuration & recovered & recovered & recorded & recorded & recorded \\
+Vision encoder & recovered & recovered & recorded & recorded & recorded \\
+Vision preprocessor & recovered & recovered & inferred & inferred & inferred \\
+Language encoder or embedding source & inferred & recovered & recorded & recorded & recorded \\
+Language baseline & inferred & recovered & recorded & recorded & recorded \\
+Language token positions & recovered & recovered & recorded & recorded & recorded \\
+Adaptor identity & recovered & recovered & recorded & recorded & recorded \\
+Simulator package versions & unknown & unknown & inferred & inferred & inferred \\
+Task & recorded & recorded & recorded & recorded & recorded \\
+Control mode & recovered & recovered & recorded & recorded & recorded \\
+Action subsampling & recovered & recovered & recorded & recorded & recorded \\
+Episode horizon & recorded & recorded & recorded & recorded & recorded \\
+Environment reset seeds & recorded & recorded & recorded & recorded & recorded \\
+Camera processing and image size & recovered & recovered & recorded & recorded & recorded \\
+Proprioception preprocessing & recovered & recovered & recorded & recorded & recorded \\
+Diffusion sampler & recovered & recovered & recorded & recorded & recorded \\
+Solver steps & recorded & recovered & recorded & recorded & recorded \\
+Diffusion noise policy & recovered & recovered & recorded & recorded & recorded \\
+Numerical precision & recovered & recovered & recorded & recorded & recorded \\
+Runtime determinism settings & recovered & recovered & recorded & recorded & recorded \\
+IG estimator & recovered & recovered & recorded & recorded & recorded \\
+IG integration budget & inferred & recovered & recorded & recorded & recorded \\
+IG target & recorded & recorded & recorded & recorded & recorded \\
+Handling of nonfinite gradients & recovered & recovered & recorded & recorded & recorded \\
+Stored scoring response & recorded & recorded & recorded & recorded & recorded \\
+Intervention schedule and count rule & recovered & recovered & recorded & recorded & recorded \\
+Python version & inferred & unknown & inferred & inferred & inferred \\
+PyTorch version & inferred & recovered & inferred & inferred & inferred \\
+NumPy version & unknown & unknown & inferred & inferred & inferred \\
+Diffusers version & unknown & unknown & inferred & inferred & inferred \\
+Transformers version & unknown & unknown & inferred & inferred & inferred \\
+ManiSkill version & unknown & unknown & inferred & inferred & inferred \\
+SAPIEN version & unknown & unknown & inferred & inferred & inferred \\
+Hardware & inferred & recovered & recorded & recorded & recorded \\
+Project code version & inferred & inferred & recorded & recorded & recorded \\
+Policy inputs retained & No & No & Yes & Yes & Yes \\
 \end{longtable}
+\endgroup
 
-\setlength{\tabcolsep}{2pt}
-\begin{longtable}{p{0.320\linewidth} p{0.150\linewidth} p{0.150\linewidth} p{0.150\linewidth} p{0.150\linewidth}}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.4000\linewidth-9.60pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1500\linewidth-3.60pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1500\linewidth-3.60pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1500\linewidth-3.60pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1500\linewidth-3.60pt\relax}@{}}
 \noalign{\addtocounter{table}{-1}}
-\caption*{\textbf{Identity status, continued: additional saved and preserved populations.} The source projection retains full values and evidence status for every field.}\\
+\caption*{\textbf{Table~\thetable\ (continued)\space|\space}\textbf{Identity status for additional saved and preserved populations.} The source projection retains full values and evidence status for every field.}\\
 \toprule
 \textbf{Component} & \textbf{Saved 1B, seed 42} & \textbf{Saved 1B, seeds 142/242} & \textbf{Saved 1B rerun} & \textbf{Additional tasks, seed 142} \\
 \midrule\endfirsthead
+\multicolumn{5}{@{}l@{}}{\normalsize\textbf{Table~\thetable\ (continued)}}\\[2pt]
 \toprule
 \textbf{Component} & \textbf{Saved 1B, seed 42} & \textbf{Saved 1B, seeds 142/242} & \textbf{Saved 1B rerun} & \textbf{Additional tasks, seed 142} \\
 \midrule\endhead
 \bottomrule\endfoot
-model repository & recovered & inferred & inferred & recovered \\
-model revision & recovered & inferred & inferred & recovered \\
-model weight file and sha256 & recovered & inferred & inferred & recovered \\
-rdt upstream code commit & recovered & recovered & recovered & recovered \\
-model config & recovered & recovered & recovered & recovered \\
-vision encoder & recovered & recovered & recovered & recovered \\
-vision preprocessor & recovered & recovered & recovered & recovered \\
-language encoder or embedding source & recovered & recovered & recovered & recovered \\
-language baseline & recovered & recovered & recovered & recovered \\
-language positions & recovered & recovered & recovered & recovered \\
-adaptor identity & recovered & inferred & inferred & recovered \\
-simulator package versions & unknown & unknown & unknown & unknown \\
-task & recorded & recorded & recorded & recorded \\
-control mode & recovered & recovered & recovered & recovered \\
-action subsampling & recovered & recovered & recovered & recovered \\
-episode horizon & recorded & recorded & recorded & recorded \\
-environment reset seeds & recorded & recorded & recorded & recorded \\
-camera observation pipeline and image size & recovered & recovered & recovered & recovered \\
-proprioception preprocessing & recovered & recovered & recovered & recovered \\
-diffusion sampler & recovered & recovered & recovered & recovered \\
-solver steps & recovered & recorded & recorded & recovered \\
-noise policy & recovered & recovered & recovered & recovered \\
-precision dtype & recovered & recovered & recovered & recovered \\
-runtime determinism settings & recovered & recovered & recovered & recovered \\
-ig estimator & recovered & recovered & recovered & recovered \\
-ig budget & recovered & recovered & inferred & inferred \\
-ig target & recovered & recovered & inferred & recovered \\
-nonfinite gradient handling & recovered & recovered & recovered & recovered \\
-stored scoring response & recorded & recorded & recorded & recorded \\
-intervention schedule and count rule & recovered & recovered & recovered & recovered \\
-sw python & unknown & inferred & unknown & unknown \\
-sw torch & recovered & recovered & recovered & recovered \\
-sw numpy & unknown & unknown & unknown & unknown \\
-sw diffusers & unknown & unknown & recovered & unknown \\
-sw transformers & unknown & unknown & recovered & unknown \\
-sw mani skill & unknown & unknown & unknown & unknown \\
-sw sapien & unknown & unknown & unknown & unknown \\
-hardware & recovered & recovered & recovered & recovered \\
-project code version & inferred & inferred & inferred & inferred \\
-preserved inputs & recorded & recorded & recorded & recorded \\
+Model repository & recovered & inferred & inferred & recovered \\
+Model revision & recovered & inferred & inferred & recovered \\
+Model weights and SHA-256 hash & recovered & inferred & inferred & recovered \\
+Upstream RDT code commit & recovered & recovered & recovered & recovered \\
+Model configuration & recovered & recovered & recovered & recovered \\
+Vision encoder & recovered & recovered & recovered & recovered \\
+Vision preprocessor & recovered & recovered & recovered & recovered \\
+Language encoder or embedding source & recovered & recovered & recovered & recovered \\
+Language baseline & recovered & recovered & recovered & recovered \\
+Language token positions & recovered & recovered & recovered & recovered \\
+Adaptor identity & recovered & inferred & inferred & recovered \\
+Simulator package versions & unknown & unknown & unknown & unknown \\
+Task & recorded & recorded & recorded & recorded \\
+Control mode & recovered & recovered & recovered & recovered \\
+Action subsampling & recovered & recovered & recovered & recovered \\
+Episode horizon & recorded & recorded & recorded & recorded \\
+Environment reset seeds & recorded & recorded & recorded & recorded \\
+Camera processing and image size & recovered & recovered & recovered & recovered \\
+Proprioception preprocessing & recovered & recovered & recovered & recovered \\
+Diffusion sampler & recovered & recovered & recovered & recovered \\
+Solver steps & recovered & recorded & recorded & recovered \\
+Diffusion noise policy & recovered & recovered & recovered & recovered \\
+Numerical precision & recovered & recovered & recovered & recovered \\
+Runtime determinism settings & recovered & recovered & recovered & recovered \\
+IG estimator & recovered & recovered & recovered & recovered \\
+IG integration budget & recovered & recovered & inferred & inferred \\
+IG target & recovered & recovered & inferred & recovered \\
+Handling of nonfinite gradients & recovered & recovered & recovered & recovered \\
+Stored scoring response & recorded & recorded & recorded & recorded \\
+Intervention schedule and count rule & recovered & recovered & recovered & recovered \\
+Python version & unknown & inferred & unknown & unknown \\
+PyTorch version & recovered & recovered & recovered & recovered \\
+NumPy version & unknown & unknown & unknown & unknown \\
+Diffusers version & unknown & unknown & recovered & unknown \\
+Transformers version & unknown & unknown & recovered & unknown \\
+ManiSkill version & unknown & unknown & unknown & unknown \\
+SAPIEN version & unknown & unknown & unknown & unknown \\
+Hardware & recovered & recovered & recovered & recovered \\
+Project code version & inferred & inferred & inferred & inferred \\
+Policy inputs retained & No & No & No & No \\
 \end{longtable}
+\endgroup
 
-\setlength{\tabcolsep}{2pt}
-\begin{longtable}{p{0.320\linewidth} p{0.200\linewidth} p{0.200\linewidth} p{0.200\linewidth}}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.4000\linewidth-7.20pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1999\linewidth-3.60pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1999\linewidth-3.60pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1999\linewidth-3.60pt\relax}@{}}
 \noalign{\addtocounter{table}{-1}}
-\caption*{\textbf{Identity status, continued: additional saved and preserved populations.} The source projection retains full values and evidence status for every field.}\\
+\caption*{\textbf{Table~\thetable\ (continued)\space|\space}\textbf{Identity status for additional saved and preserved populations.} The source projection retains full values and evidence status for every field.}\\
 \toprule
 \textbf{Component} & \textbf{Additional tasks, seed 42} & \textbf{Four-task collection} & \textbf{Preserved-context checks} \\
 \midrule\endfirsthead
+\multicolumn{4}{@{}l@{}}{\normalsize\textbf{Table~\thetable\ (continued)}}\\[2pt]
 \toprule
 \textbf{Component} & \textbf{Additional tasks, seed 42} & \textbf{Four-task collection} & \textbf{Preserved-context checks} \\
 \midrule\endhead
 \bottomrule\endfoot
-model repository & recovered & recorded & recorded \\
-model revision & recovered & recorded & recorded \\
-model weight file and sha256 & recovered & recorded & recorded \\
-rdt upstream code commit & recovered & recorded & recorded \\
-model config & recovered & recorded & recorded \\
-vision encoder & recovered & recorded & recorded \\
-vision preprocessor & recovered & recovered & recorded \\
-language encoder or embedding source & recovered & recorded & recorded \\
-language baseline & recovered & recorded & recorded \\
-language positions & recovered & recorded & recorded \\
-adaptor identity & recovered & recorded & recorded \\
-simulator package versions & unknown & recorded & recorded \\
-task & recorded & recorded & recorded \\
-control mode & recovered & recorded & recorded \\
-action subsampling & recovered & recorded & recorded \\
-episode horizon & recorded & recorded & recorded \\
-environment reset seeds & recorded & recorded & recorded \\
-camera observation pipeline and image size & recovered & recorded & recorded \\
-proprioception preprocessing & recovered & recorded & recorded \\
-diffusion sampler & recovered & recorded & recorded \\
-solver steps & recorded & recorded & recorded \\
-noise policy & recovered & recorded & recorded \\
-precision dtype & recovered & recorded & recorded \\
-runtime determinism settings & recovered & recorded & recorded \\
-ig estimator & recovered & recorded & recorded \\
-ig budget & recorded & recorded & recorded \\
-ig target & recovered & recorded & recorded \\
-nonfinite gradient handling & recovered & recorded & recorded \\
-stored scoring response & recorded & recorded & recorded \\
-intervention schedule and count rule & recovered & recorded & recorded \\
-sw python & unknown & recovered & recorded \\
-sw torch & recovered & recorded & recorded \\
-sw numpy & unknown & recorded & recorded \\
-sw diffusers & unknown & recorded & recorded \\
-sw transformers & unknown & recorded & recorded \\
-sw mani skill & unknown & recorded & recorded \\
-sw sapien & unknown & recorded & recorded \\
-hardware & recovered & recovered & recorded \\
-project code version & inferred & recorded & recorded \\
-preserved inputs & recorded & recorded & recorded \\
+Model repository & recovered & recorded & recorded \\
+Model revision & recovered & recorded & recorded \\
+Model weights and SHA-256 hash & recovered & recorded & recorded \\
+Upstream RDT code commit & recovered & recorded & recorded \\
+Model configuration & recovered & recorded & recorded \\
+Vision encoder & recovered & recorded & recorded \\
+Vision preprocessor & recovered & recovered & recorded \\
+Language encoder or embedding source & recovered & recorded & recorded \\
+Language baseline & recovered & recorded & recorded \\
+Language token positions & recovered & recorded & recorded \\
+Adaptor identity & recovered & recorded & recorded \\
+Simulator package versions & unknown & recorded & recorded \\
+Task & recorded & recorded & recorded \\
+Control mode & recovered & recorded & recorded \\
+Action subsampling & recovered & recorded & recorded \\
+Episode horizon & recorded & recorded & recorded \\
+Environment reset seeds & recorded & recorded & recorded \\
+Camera processing and image size & recovered & recorded & recorded \\
+Proprioception preprocessing & recovered & recorded & recorded \\
+Diffusion sampler & recovered & recorded & recorded \\
+Solver steps & recorded & recorded & recorded \\
+Diffusion noise policy & recovered & recorded & recorded \\
+Numerical precision & recovered & recorded & recorded \\
+Runtime determinism settings & recovered & recorded & recorded \\
+IG estimator & recovered & recorded & recorded \\
+IG integration budget & recorded & recorded & recorded \\
+IG target & recovered & recorded & recorded \\
+Handling of nonfinite gradients & recovered & recorded & recorded \\
+Stored scoring response & recorded & recorded & recorded \\
+Intervention schedule and count rule & recovered & recorded & recorded \\
+Python version & unknown & recovered & recorded \\
+PyTorch version & recovered & recorded & recorded \\
+NumPy version & unknown & recorded & recorded \\
+Diffusers version & unknown & recorded & recorded \\
+Transformers version & unknown & recorded & recorded \\
+ManiSkill version & unknown & recorded & recorded \\
+SAPIEN version & unknown & recorded & recorded \\
+Hardware & recovered & recovered & recorded \\
+Project code version & inferred & recorded & recorded \\
+Policy inputs retained & No & Yes & Yes \\
 \end{longtable}
+\endgroup
 
-\setlength{\tabcolsep}{2pt}
-\begin{longtable}{p{0.210\linewidth} p{0.570\linewidth} p{0.140\linewidth}}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.2260\linewidth-2.71pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.6640\linewidth-7.97pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1100\linewidth-1.32pt\relax}@{}}
 \noalign{\addtocounter{table}{-1}}
-\caption*{\textbf{Values for the new experiment.} Revisions and digests are 12-character prefixes. The saved 170M checkpoint and SigLIP revision were recovered as the same files, without runtime hashes. Complete per-population values remain in the source projection.}\\
+\caption*{\textbf{Table~\thetable\ (continued)\space|\space}\textbf{Values for the new experiment.} Revisions and digests are 12-character prefixes. The saved 170M checkpoint and SigLIP revision were recovered as the same files, without runtime hashes. Complete per-population values remain in the source projection.}\\
 \toprule
 \textbf{Component} & \textbf{Value} & \textbf{Status} \\
 \midrule\endfirsthead
+\multicolumn{3}{@{}l@{}}{\normalsize\textbf{Table~\thetable\ (continued)}}\\[2pt]
 \toprule
 \textbf{Component} & \textbf{Value} & \textbf{Status} \\
 \midrule\endhead
@@ -180,3 +191,4 @@ Determinism & Deterministic algorithms; no TF32; cuDNN deterministic; benchmark 
 Image preprocessing & SigLIP: 384 × 384; resample 3; scale 1/255; mean/std 0.5 & inferred \\
 Adaptors & Checkpoint-contained: image/language mlp2x\_gelu; state mlp3x\_gelu; hashes archived & recorded \\
 \end{longtable}
+\endgroup

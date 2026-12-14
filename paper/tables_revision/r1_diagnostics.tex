@@ -1,62 +1,84 @@
-\setlength{\tabcolsep}{2pt}
-\begin{longtable}{p{0.220\linewidth} p{0.120\linewidth} p{0.200\linewidth} p{0.200\linewidth} p{0.180\linewidth}}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.2391\linewidth-5.74pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1304\linewidth-3.13pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.2173\linewidth-5.22pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.2173\linewidth-5.22pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1956\linewidth-4.69pt\relax}@{}}
 \caption{\textbf{Reference qualification distinguishes agreement from accuracy.} Eight contexts comprise four new PickCube contexts and four preserved contexts, one per task. Columns show median relative L1 differences (fractions). Qualification retains the registered three-way 0.001 tolerance and adaptive convergence condition: Q 15/24, N 5/24. Close adaptive/Gauss-Legendre agreement for N vision and language, with a larger trapezoid discrepancy, is consistent with unresolved endpoint behavior; it does not certify an exact integral. State retains larger independent-rule differences.}\label{tab:r1-diagnostics}\\
 \toprule
 \textbf{Target / input} & \textbf{Qualified} & \textbf{Adaptive vs Gauss} & \textbf{Adaptive vs trapezoid} & \textbf{Gauss vs trapezoid} \\
 \midrule\endfirsthead
+\multicolumn{5}{@{}l@{}}{\normalsize\textbf{Table~\thetable\ (continued)}}\\[2pt]
 \toprule
 \textbf{Target / input} & \textbf{Qualified} & \textbf{Adaptive vs Gauss} & \textbf{Adaptive vs trapezoid} & \textbf{Gauss vs trapezoid} \\
 \midrule\endhead
 \bottomrule\endfoot
 Q vision & 5/8 & 0.000000621 & 0.00000214 & 0.00000226 \\
+\nopagebreak
 Q language & 8/8 & 0.000000858 & 0.00000493 & 0.00000532 \\
+\nopagebreak
 Q state & 2/8 & 0.00635 & 0.0000179 & 0.00622 \\
+\nopagebreak
 N vision & 3/8 & 0.0000119 & 0.00171 & 0.00171 \\
+\nopagebreak
 N language & 1/8 & 0.00000230 & 0.00172 & 0.00172 \\
+\nopagebreak
 N state & 1/8 & 0.00426 & 0.000801 & 0.00499 \\
 \end{longtable}
+\endgroup
 
-\setlength{\tabcolsep}{2pt}
-\begin{longtable}{p{0.120\linewidth} p{0.250\linewidth} p{0.120\linewidth} p{0.220\linewidth} p{0.210\linewidth}}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1304\linewidth-3.13pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.2717\linewidth-6.52pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1304\linewidth-3.13pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.2391\linewidth-5.74pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.2282\linewidth-5.48pt\relax}@{}}
 \noalign{\addtocounter{table}{-1}}
-\caption*{\textbf{Matched trapezoidal completeness residuals.} These percentages use the same twelve pretrained-PickCube vision contexts in every row. Model precision changes; accumulation remains 32-bit. Figure 3 lower panels use eight of these twelve contexts because the 16-bit rule maps were available for only eight. Those eight are not the mixed-task qualification sample above. This comparison supports the precision statement without mixing the 120-, twelve- and eight-context subsets.}\\
+\caption*{\textbf{Table~\thetable\ (continued)\space|\space}\textbf{Matched trapezoidal completeness residuals.} Each row reports median residuals as percentages for the same twelve pretrained-PickCube vision contexts. Model precision changes; accumulation remains 32-bit. All twelve contexts have stored 16-bit maps. Only eight have recorded comparisons of every rule in Figure~3C and~D with the 32-bit 512-interval trapezoid. In the other four contexts, the unstored 32-bit rule maps were compared only with the adaptive estimate. The eight contexts in Figure~3C and~D differ from the mixed-task qualification sample above. The original-estimator comparison below uses 120 contexts.}\\
 \toprule
 \textbf{Target} & \textbf{Calculation} & \textbf{Contexts} & \textbf{64 intervals (\%)} & \textbf{512 intervals (\%)} \\
 \midrule\endfirsthead
+\multicolumn{5}{@{}l@{}}{\normalsize\textbf{Table~\thetable\ (continued)}}\\[2pt]
 \toprule
 \textbf{Target} & \textbf{Calculation} & \textbf{Contexts} & \textbf{64 intervals (\%)} & \textbf{512 intervals (\%)} \\
 \midrule\endhead
 \bottomrule\endfoot
 Q & 16-bit model & 12 & 1.05 & 0.991 \\
+\nopagebreak
 Q & 32-bit model & 12 & 0.0261 & 0.000321 \\
+\nopagebreak
 N & 16-bit model & 12 & 4.76 & 4.46 \\
+\nopagebreak
 N & 32-bit model & 12 & 1.54 & 0.192 \\
 \end{longtable}
+\endgroup
 
-\setlength{\tabcolsep}{2pt}
-\begin{longtable}{p{0.150\linewidth} p{0.100\linewidth} p{0.150\linewidth} p{0.160\linewidth} p{0.230\linewidth} p{0.130\linewidth}}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1630\linewidth-4.89pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1086\linewidth-3.26pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1630\linewidth-4.89pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1739\linewidth-5.22pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.2500\linewidth-7.50pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1413\linewidth-4.24pt\relax}@{}}
 \noalign{\addtocounter{table}{-1}}
-\caption*{\textbf{Coordinate, ranking and perturbation diagnostics remain separate.} Each comparison applies the old equal-weight 64-interval estimator to new pretrained-PickCube vision contexts and compares it with the corrected 16-bit, 512-interval trapezoid. Coordinate differences are relative L1 fractions. Ranking entries are minimum scored-order Spearman correlations; AUC changes concern deletion. Target and scoring response are separate in the first column.}\\
+\caption*{\textbf{Table~\thetable\ (continued)\space|\space}\textbf{Coordinate, ranking and perturbation diagnostics remain separate.} Each comparison applies the old equal-weight 64-interval estimator to new pretrained-PickCube vision contexts and compares it with the corrected 16-bit, 512-interval trapezoid. Coordinate differences are relative L1 fractions. Ranking entries are minimum scored-order Spearman correlations; AUC changes concern deletion. Target and scoring response are separate in the first column.}\\
 \toprule
 \textbf{Target / score} & \textbf{Contexts} & \textbf{Median L1} & \textbf{Min. rank correlation} & \textbf{Median / max AUC change} & \textbf{Changes above 0.01} \\
 \midrule\endfirsthead
+\multicolumn{6}{@{}l@{}}{\normalsize\textbf{Table~\thetable\ (continued)}}\\[2pt]
 \toprule
 \textbf{Target / score} & \textbf{Contexts} & \textbf{Median L1} & \textbf{Min. rank correlation} & \textbf{Median / max AUC change} & \textbf{Changes above 0.01} \\
 \midrule\endhead
 \bottomrule\endfoot
-Q/Q & 120 & 0.0182 & 0.99931 & 0.00181 / 221 & 12/120 \\
-Q/N & 120 & 0.0182 & 0.99931 & 0.00111 / 6.82 & 4/120 \\
-N/Q & 120 & 0.0207 & 0.99957 & 0.00218 / 2.29 & 12/120 \\
-N/N & 120 & 0.0207 & 0.99957 & 0.00151 / 0.527 & 7/120 \\
+Q/Q & 120 & 0.0182 & 0.99931 & \mbox{0.00181 / 221} & 12/120 \\
+\nopagebreak
+Q/N & 120 & 0.0182 & 0.99931 & \mbox{0.00111 / 6.82} & 4/120 \\
+\nopagebreak
+N/Q & 120 & 0.0207 & 0.99957 & \mbox{0.00218 / 2.29} & 12/120 \\
+\nopagebreak
+N/N & 120 & 0.0207 & 0.99957 & \mbox{0.00151 / 0.527} & 7/120 \\
 \end{longtable}
+\endgroup
 
-\setlength{\tabcolsep}{2pt}
-\begin{longtable}{p{0.240\linewidth} p{0.180\linewidth} p{0.100\linewidth} p{0.130\linewidth} p{0.130\linewidth} p{0.140\linewidth}}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.2608\linewidth-7.82pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1956\linewidth-5.87pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1086\linewidth-3.26pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1413\linewidth-4.24pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1413\linewidth-4.24pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1521\linewidth-4.56pt\relax}@{}}
 \noalign{\addtocounter{table}{-1}}
-\caption*{\textbf{The 21 preserved contexts also receive numerical checks.} Entries are median completeness residuals in percent, with the same contexts across each row. These 21 contexts are all available members of the 24-context collection underlying the separate twelve-context completed diagnostic sample. They are not independent new robot runs. Each stratum has only two source episodes and supports no population inference. Old denotes the bf16 equal-weight 64-interval estimator. The two corrected columns use the 512-interval trapezoid and 32-bit accumulation, with 16-bit or 32-bit model calculations.}\\
+\caption*{\textbf{Table~\thetable\ (continued)\space|\space}\textbf{The 21 preserved contexts also receive numerical checks.} Entries are median completeness residuals in percent, with the same contexts across each row. These 21 contexts are all available members of the 24-context collection underlying the separate twelve-context completed diagnostic sample. They are not independent new robot runs. Each stratum has only two source episodes and supports no population inference. Old denotes the bf16 equal-weight 64-interval estimator. The two corrected columns use the 512-interval trapezoid and 32-bit accumulation, with 16-bit or 32-bit model calculations.}\\
 \toprule
 \textbf{Preserved group} & \textbf{Input / target} & \textbf{Contexts} & \textbf{Old (\%)} & \textbf{16-bit (\%)} & \textbf{32-bit (\%)} \\
 \midrule\endfirsthead
+\multicolumn{6}{@{}l@{}}{\normalsize\textbf{Table~\thetable\ (continued)}}\\[2pt]
 \toprule
 \textbf{Preserved group} & \textbf{Input / target} & \textbf{Contexts} & \textbf{Old (\%)} & \textbf{16-bit (\%)} & \textbf{32-bit (\%)} \\
 \midrule\endhead
@@ -98,22 +120,31 @@ Object pickup 170M & language N & 4 & 9.57 & 8.00 & 0.248 \\
 Object pickup 170M & state Q & 4 & 68.4 & 25.2 & 33.5 \\
 Object pickup 170M & state N & 4 & 44.2 & 19.5 & 23.1 \\
 \end{longtable}
+\endgroup
 
-\setlength{\tabcolsep}{2pt}
-\begin{longtable}{p{0.180\linewidth} p{0.130\linewidth} p{0.160\linewidth} p{0.160\linewidth} p{0.160\linewidth} p{0.140\linewidth}}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1935\linewidth-5.80pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1397\linewidth-4.19pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1720\linewidth-5.16pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1720\linewidth-5.16pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1720\linewidth-5.16pt\relax}>{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\dimexpr 0.1505\linewidth-4.52pt\relax}@{}}
 \noalign{\addtocounter{table}{-1}}
-\caption*{\textbf{Separate original offline diagnostics: twelve contexts, six episodes, four pretrained tasks.} This is the completed subset of the sealed collection, distinct from the later 21-context reruns. The model and summation use 32-bit arithmetic on stored 16-bit-valued weights and encoded image/language inputs; state is readapted and the self-reference recomputed in 32 bits. It is not a native 32-bit rollout. All 1,800 recorded equality checks passed, but repeatability did not establish quadrature accuracy. Entries are maxima for the two finest budgets: 256 versus 512 intervals for vision/language, 512 versus 1,024 for state. The finer estimate is a comparator, not ground truth. Any failed check counts contexts violating at least one recorded finer-pair criterion; these dependent checks do not estimate a failure frequency. IG and path-gradient columns are relative L1 differences. RMS is the largest pointwise response-curve change divided by baseline RMS, across both ranking types and directions. Extrema can come from different contexts. Two state contexts exceed 1\% finest-budget completeness under each target. Figure S4 retains all adjacent-budget trajectories, including exact zeros.}\\
+\caption*{\textbf{Table~\thetable\ (continued)\space|\space}\textbf{Separate original offline diagnostics: twelve contexts, six episodes, four pretrained tasks.} This is the completed subset of the sealed collection, distinct from the later 21-context reruns. The model and summation use 32-bit arithmetic on stored 16-bit-valued weights and encoded image/language inputs; state is readapted and the self-reference recomputed in 32 bits. It is not a native 32-bit rollout. All 1,800 recorded equality checks passed, but repeatability did not establish quadrature accuracy. L1 and RMS maxima measure differences between the two finest budgets (256 versus 512 intervals for vision/language, 512 versus 1,024 for state). The maximum completeness residual uses only the finest budget. The finer estimate is a comparator, not ground truth. Any failed check counts contexts violating at least one recorded finer-pair criterion; these dependent checks do not estimate a failure frequency. IG and path-gradient columns are relative L1 differences. RMS is the largest pointwise response-curve change divided by baseline RMS, across both ranking types and directions. Extrema can come from different contexts. For each target, two state contexts have finest-budget completeness residuals above 1\%. Figure S4 retains all adjacent-budget trajectories, including exact zeros.}\\
 \toprule
 \textbf{Input / target} & \textbf{Any failed check} & \textbf{Max. IG L1 (\%)} & \textbf{Max. path L1 (\%)} & \textbf{Max. residual (\%)} & \textbf{Max. RMS (\%)} \\
 \midrule\endfirsthead
+\multicolumn{6}{@{}l@{}}{\normalsize\textbf{Table~\thetable\ (continued)}}\\[2pt]
 \toprule
 \textbf{Input / target} & \textbf{Any failed check} & \textbf{Max. IG L1 (\%)} & \textbf{Max. path L1 (\%)} & \textbf{Max. residual (\%)} & \textbf{Max. RMS (\%)} \\
 \midrule\endhead
 \bottomrule\endfoot
 language N & 0/12 & 0.402 & 0.425 & 0.315 & 0 \\
+\nopagebreak
 language Q & 0/12 & 0.00568 & 0.00537 & 0.00176 & 0 \\
+\nopagebreak
 state N & 2/12 & 20.8 & 22.0 & 6.65 & 18.6 \\
+\nopagebreak
 state Q & 2/12 & 32.1 & 34.4 & 11.4 & 1.64 \\
+\nopagebreak
 vision N & 4/12 & 1.23 & 1.19 & 0.288 & 7.36 \\
+\nopagebreak
 vision Q & 1/12 & 2.05 & 2.02 & 0.124 & 0 \\
 \end{longtable}
+\endgroup

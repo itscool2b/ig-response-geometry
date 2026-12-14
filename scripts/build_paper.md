@@ -1,6 +1,6 @@
 # Local manuscript builds
 
-The current source uses Times New Roman 12 point, Letter paper, one-inch margins, single spacing and unnumbered bold headings. Three main figures, two main tables and 46 references (42 primary papers, including 30 published in 2022 through 2026) accompany a 250-word abstract and seven keywords. The supplement contains eight numbered tables and four figures. Both clean Word manuscript views must render within 20 pages. Formatting success does not establish journal submission or acceptance.
+The current source uses Times New Roman 12 point, Letter paper, one-inch margins, single spacing and unnumbered bold headings. Three main figures, two main tables and 46 references (42 primary papers, including 30 published in 2022 through 2026) accompany a 250-word abstract and seven keywords. The supplement contains nine numbered tables and four figures. Both clean Word manuscript views must render within 20 pages. Formatting success does not establish journal submission or acceptance.
 
 ## Rebuild current displays and PDFs
 
@@ -16,13 +16,18 @@ Use fresh intermediate directories. The display builder reads authenticated save
 
 `--engine auto` locates installed Tectonic or the existing Windows cache at `~/.cache/tmlr-tectonic-0.17.0/tectonic.exe`. An explicit executable path is accepted. Default compilation uses cached resources and untrusted mode. `--allow-resource-downloads` allows missing public TeX resources into the cache without uploading the manuscript. The fontspec source requires XeTeX/Tectonic, not pdfLaTeX.
 
-The builder validates source, numerical and display hashes before and after compilation. Preserved AUX and BBL files include hashes tied to the source and PDF. Identified default builds update `paper/paper.pdf` and `paper/paper-revision.pdf` together. Anonymous default builds update `paper/paper-anonymous-draft.pdf`; opposing reserved names and the historical archive are protected.
+The builder validates source, numerical and display hashes before and after compilation. Preserved AUX and BBL files include hashes tied to the source and PDF. Identified default builds update `paper/paper.pdf` and `paper/paper-revision.pdf` together. Anonymous default builds update `paper/paper-anonymous-draft.pdf`; opposing reserved names and the historical archive are protected. A default build also writes a `*.build.log` beside each PDF.
+
+Each build corrects one entry of the PDF text layer. Times New Roman uses one glyph for the semicolon and the Greek question mark, and the engine records the second, so copied or searched semicolons would be the wrong character. The builder appends a corrected map to the PDF without changing any existing byte, prints what it did, and records the engine's own output hash in `build.json`. Pages, fonts and links stay exactly as built.
 
 The anonymous supplement includes the generated tables and figures as source dependencies:
 
 ```powershell
 tectonic --only-cached --untrusted --reruns 1 --outdir runs/math paper/supplementary_derivations.tex
+python scripts/build_paper.py --correct-text-layer runs/math/supplementary_derivations.pdf
 ```
+
+The second command applies the same text-layer correction to a PDF that the engine built directly.
 
 ## Word delivery
 

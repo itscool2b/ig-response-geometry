@@ -84,7 +84,8 @@ R1_PRESENTATION_FILES = (
 ) + tuple(f"paper/figures_revision/{name}.{extension}" for name in R1_DISPLAY_NAMES
           for extension in ("pdf", "png")) + tuple(f"paper/tables_revision/{name}.tex" for name in
           ("r1_experiments", "r1_identities", "r1_saved_summary", "r1_methods_summary",
-           "r1_all_methods", "r1_calibration", "r1_diagnostics", "r1_success_summary", "r1_stability", "r1_estimators"))
+           "r1_all_methods", "r1_calibration", "r1_diagnostics", "r1_success_summary", "r1_stability", "r1_estimators",
+           "r1_interval_sensitivity"))
 T5_TOKENIZER = "analysis/language_groups/vendor/spiece.model"
 OMITTED_TESTS = frozenset({"tests/test_legacy_workflows.py", "tests/test_paper_packaging.py",
     "tests/test_review_route.py",
@@ -96,8 +97,13 @@ ANONYMOUS_OMITTED = ("CITATION.cff", "docs/preprint_status.md", "paper/README.md
     "docs/manuscript_revision/README.md", "docs/manuscript_revision/final_local_verification.md",
     "docs/manuscript_revision/final_v5_checklist.md", "docs/manuscript_revision/revision_checklist.md",
     "scripts/export_online_docx.py", "tests/test_online_docx.py")
-# Tokens the anonymous candidate must also lack: name parts, the school and the identified deposit records.
-ANONYMOUS_TOKENS = ("arjun", "bajpai", "windermere", "zenodo")
+# Terms the anonymous candidate must also lack: the parts of the author's name and the word for the
+# identified deposit records. Further terms are private. They come from a term file outside this
+# source (load_private_terms), so that this list names nothing that is not public anyway.
+ANONYMOUS_TOKENS = ("arjun", "bajpai", "zenodo")
+# Fixed location of the private term file, relative to the repository root. The public repository
+# does not carry it: an anonymous scan there uses the terms above and says that no file was used.
+PRIVATE_TERMS_FILE = "docs/nhsjs-revision/anonymous_scan_terms.txt"
 # Reviewed forms of the root guide's identity statements. Every substitution of one form must apply
 # exactly once; the earlier form is kept so earlier commits still package as before.
 README_IDENTITY_FORMS = (
@@ -108,6 +114,13 @@ README_IDENTITY_FORMS = (
      (r"^The earlier Zenodo versions [^\n]*\n\r?\n", ""),
      (r"^`CITATION\.cff` retains [^\n]*\n\r?\n", ""),
      (r"^The current \[Zenodo preprint\]\([^)\s]*\) is licensed under \[[^\]\n]*\]\([^)\s]*\)\. ", "")),
+    ((r"\[(October 4, 2026 polished snapshot|October 4 submitted snapshot)\]\(https://github\.com/[^)\s]*\)", r"\1"),
+     (r"^The sole author is [^.\n]*\. ", ""),
+     (r"^The identified 19-page (?:submitted )?preprint was published [^\n]*\n\r?\n", ""),
+     (r"^<!-- zenodo-v4-status:begin -->\r?\n[^\n]*\n<!-- zenodo-v4-status:end -->\r?\n\r?\n", ""),
+     (r"^The earlier Zenodo versions [^\n]*\n\r?\n", ""),
+     (r"^`CITATION\.cff` describes [^\n]*\n\r?\n", ""),
+     (r"^The Zenodo preprint, in every version under DOI \[[^\]\n]*\]\([^)\s]*\), is licensed under \[[^\]\n]*\]\([^)\s]*\)\. ", "")),
 )
 OUTPUT_PREFIX = "analysis/revision/results/2026-09-30-v2/"
 RESULT_FILES = ("diagnostics.json", "duplicate_population_sensitivity.json", "duplicates.json",
@@ -248,6 +261,22 @@ def audit_tokens(values):
     return tuple(sorted(set(value.strip().lower() for value in values)))
 
 
+def load_private_terms(root, path=None):
+    """Extra terms for anonymous scans, and one sentence for the report that says where they came from.
+
+    The term file holds one term per line; text after "#" is a comment. A path that is given must
+    exist. Without a path, the fixed private location under root is read when it is there.
+    """
+    source = Path(path) if path is not None else Path(root) / PRIVATE_TERMS_FILE
+    if not source.is_file():
+        if path is not None:
+            raise ValueError("Private term file not found")
+        return (), "no private term file used"
+    lines = (line.split("#", 1)[0].strip() for line in source.read_text(encoding="utf-8").splitlines())
+    terms = audit_tokens([line for line in lines if line])
+    return terms, f"private term file used: {len(terms)} term{'' if len(terms) == 1 else 's'}"
+
+
 def privacy_findings(contents, extra_identifiers=()):
     identifiers = (*IDENTIFIERS, *audit_tokens(extra_identifiers))
     result = []
@@ -386,8 +415,8 @@ Start with README.md and analysis/revision/README.md. The complete immutable
 
 The ten scientific and population artifacts should reproduce byte-for-byte;
 provenance.json records the actual environment and checkout representation.
-Use a fresh extracted working copy before regenerating manuscript assets with
-scripts/build_revision_assets.py, since that command writes current assets.
+scripts/build_revision_assets.py is the preserved October 3 reporting workflow.
+It overwrites files in place, so run it only in a separate fresh extraction.
 
 Runtime code and targeted tests are supplied, with separate GPU requirements.
 External upstream source, weights, simulator assets, and newly encoded language
@@ -447,8 +476,9 @@ CPU reproduction (Python 3.12):
 See analysis/revision/README.md for estimands and historical identity limits.
 The ten scientific/population artifacts should reproduce byte-for-byte;
 provenance.json records the actual execution environment and checkout bytes.
-Use a separate fresh copy for scripts/build_revision_assets.py, which writes
-current paper assets. Its manuscript lineage binds this anonymous candidate.
+scripts/build_revision_assets.py is the preserved October 3 reporting workflow.
+It overwrites files in place, so run it only in a separate fresh copy. Its
+manuscript lineage binds this anonymous candidate.
 
 The full recorded CPU environment is requirements-cpu-lock.txt; GPU dependencies
 are separate in requirements-gpu.txt. External RDT source must be the official
@@ -641,7 +671,8 @@ def current_presentation(contents):
     return {name:data for name,data in contents.items() if name not in omitted},omitted
 
 
-def anonymous_candidate(contents, extra_identifiers, *, authorized_review=False, review_route=None):
+def anonymous_candidate(contents, extra_identifiers, *, authorized_review=False, review_route=None,
+                        private_terms=()):
     """Create a marked local proposal; never mutate or relicense canonical files."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from scripts import package_paper_sources
@@ -695,7 +726,7 @@ def anonymous_candidate(contents, extra_identifiers, *, authorized_review=False,
             raise ValueError("Canonical manuscript input hash differs before transformation")
         manuscript_inputs["paper/paper.tex"] = digest(transformed["paper/paper.tex"])
     transformed[lineage_path] = (json.dumps(lineage, indent=2)+"\n").encode()
-    tokens = audit_tokens([*extra_identifiers, *ANONYMOUS_TOKENS])
+    tokens = audit_tokens([*extra_identifiers, *ANONYMOUS_TOKENS, *private_terms])
     findings = privacy_findings(transformed, tokens)
     for name, data in sorted(transformed.items()):
         hits = identity_hits(name, data, (*IDENTIFIERS, *tokens))
@@ -711,7 +742,8 @@ def anonymous_candidate(contents, extra_identifiers, *, authorized_review=False,
         raise ValueError("Anonymous candidate changed an unreviewed source member")
     return transformed, dict(transformations=changes,privacy_findings=findings,
         omitted_members={name: dict(source_sha256=digest(contents[name])) for name in omitted},
-        anonymous_token_count=len(tokens), pdf_drawn_text_scanned=pdf_reader_available(),
+        anonymous_token_count=len(tokens), private_term_count=len(audit_tokens(list(private_terms))),
+        pdf_drawn_text_scanned=pdf_reader_available(),
         manuscript_transform_sha256=digest(Path(package_paper_sources.__file__).read_bytes()),
         licensing_status=("author_authorized_anonymous_review_copy" if authorized_review else
                           "proposed_review_copy_attribution_not_approved_for_external_distribution"),
@@ -763,10 +795,14 @@ Apache-2.0 license and bibliography LPPL-1.0-or-later notice.
 
 
 def build(root, revision, output, extra_identifiers=(), *, private_anonymous_candidate=False,
-          working_copy=False, authorized_anonymous_review=False, review_url_file=None, public_release=False):
+          working_copy=False, authorized_anonymous_review=False, review_url_file=None, public_release=False,
+          private_terms_file=None):
     if private_anonymous_candidate and authorized_anonymous_review:
         raise ValueError("Choose either a private candidate or an author-authorized review copy")
     anonymous = private_anonymous_candidate or authorized_anonymous_review
+    if private_terms_file is not None and not anonymous:
+        raise ValueError("A private term file applies to anonymous packages only")
+    private_terms, private_terms_note = load_private_terms(root, private_terms_file) if anonymous else ((), None)
     if public_release and (anonymous or review_url_file is not None):
         raise ValueError('Public releases cannot receive anonymous review options')
     review = load_review_url(review_url_file)
@@ -785,7 +821,8 @@ def build(root, revision, output, extra_identifiers=(), *, private_anonymous_can
         contents = {name:data for name,data in contents.items() if name not in omitted}
     if anonymous:
         contents, audit["anonymous_candidate"] = anonymous_candidate(contents, extra_identifiers,
-            authorized_review=authorized_anonymous_review, review_route=review)
+            authorized_review=authorized_anonymous_review, review_route=review, private_terms=private_terms)
+        audit["anonymous_candidate"]["private_terms"] = private_terms_note
         audit['private_review_route'] = review_binding(review)
     audit["template_provenance"] = validate_template_bytes(contents)
     guide = ANONYMOUS_GUIDE if anonymous else GUIDE
@@ -803,9 +840,10 @@ This package supports scientific reproduction and compilation of that source.
 Compile the current source directly. Historical reconstruction tools and
 their preparation records are not required and are not included.
 
-The current article's separate reporting layer is analysis/manuscript_revision/.
-In a fresh extraction, run python scripts/build_revision_assets.py --reproduce
-to regenerate its summaries and displays while checking the frozen evidence.
+The October 3 reporting layer is analysis/manuscript_revision/. In a separate
+fresh extraction, python scripts/build_revision_assets.py --reproduce regenerates
+its summaries and October displays in place while checking the frozen evidence.
+Current displays come from scripts/build_nhsjs_revision_assets.py.
 The current presentation uses a 12-point article layout and nhsjs.bst; the
 preserved TMLR files document the historical template and retain their notices.
 Build with python scripts/build_paper.py --engine tectonic, or provide its path.
@@ -833,7 +871,7 @@ The separate paper/supplementary_derivations.tex contains mathematical
 derivations, additional figures and tables. It compiles with the same
 Times New Roman/Tectonic environment.
 
-This package carries the November 1, 2026 revised manuscript. The current large
+This package carries the revised manuscript. The current large
 data archives contain no manuscript text. Their scientific input and result
 bytes are unchanged. Keep current document builds in this separate extraction;
 do not replace files inside the authenticated complete-archive replay tree.
@@ -903,6 +941,9 @@ def main():
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--audit-tokens-file",type=Path,
         help="Optional private JSON list of additional identity tokens. The file is never packaged; findings stay in the external audit.")
+    parser.add_argument("--private-terms-file",type=Path,
+        help="Optional private term file for the scan of an anonymous package: one term per line, # starts a comment. "
+             "The file is never packaged. Without this option the fixed private location is read when it exists.")
     parser.add_argument("--private-anonymous-candidate",action="store_true",
         help="Prepare a private local candidate with proposed own-author attribution. This is not an approved license change or distribution.")
     parser.add_argument("--authorized-anonymous-review", action="store_true",
@@ -914,8 +955,11 @@ def main():
     result=build(args.root,args.commit or "HEAD",args.out,extra_identifiers,
                  private_anonymous_candidate=args.private_anonymous_candidate,working_copy=args.working_copy,
                  authorized_anonymous_review=args.authorized_anonymous_review, review_url_file=args.review_url_file,
-                 public_release=args.public_release)
-    print(json.dumps({k:result[k] for k in ("commit","raw_inputs","packaged_members","archive","pending_uncommitted_additions")},indent=2))
+                 public_release=args.public_release, private_terms_file=args.private_terms_file)
+    report = {k:result[k] for k in ("commit","raw_inputs","packaged_members","archive","pending_uncommitted_additions")}
+    if "anonymous_candidate" in result:
+        report["private_terms"] = result["anonymous_candidate"]["private_terms"]
+    print(json.dumps(report,indent=2))
 
 
 if __name__=="__main__":

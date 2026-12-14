@@ -1,9 +1,9 @@
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Primary contrasts and response-dependent choices.} A: seven preplanned image-patch deletion contrasts, 60 pretrained-PickCube episodes, Bonferroni-adjusted intervals. The last row mixes response units. B: image-patch deletion point-estimate winners. Scaling divides each call's advantage by its random-order standard deviation before averaging; medians use episode means. IG uses 512 trapezoidal intervals; equal-weight IG uses 64 intervals. Both use 16-bit models. Winners need not separate statistically. Supplementary Tables S3 and S4 give all comparisons and controls.}
+\caption{\textbf{Primary contrasts and response-dependent choices.} A: seven preplanned image-patch deletion contrasts (60 pretrained-PickCube episodes), Bonferroni-adjusted percentile intervals. The last mixes response units. B: image-patch deletion point-estimate winners. Scaling divides each call's advantage by its random-order standard deviation before averaging; medians use episode means. IG uses 512 trapezoidal intervals; equal-weight IG uses 64 intervals. Both use 16-bit models. Winners need not separate statistically. Supplementary Tables~S3 and~S4 give comparisons and controls.}
 \label{tab:r1-methods-summary}
 \setlength{\tabcolsep}{3pt}
-\par\textbf{A. Primary contrasts}\par\smallskip\begin{tabular}{p{0.350\linewidth} p{0.290\linewidth} p{0.290\linewidth}}
+\par\textbf{A. Primary contrasts}\par\smallskip\begin{tabular}{@{}p{0.374\linewidth} p{0.300\linewidth} p{0.300\linewidth}@{}}
 \toprule
 \textbf{Contrast} & \textbf{Q: estimate [interval]} & \textbf{N: estimate [interval]} \\
 \midrule
@@ -15,7 +15,7 @@ IG-Q at Q minus IG-N at N & −0.438 [−3.91, 2.44] & Mixed responses \\
 \end{tabular}
 
 
-\par\smallskip\textbf{B. Point-estimate choices}\par\smallskip\begin{tabular}{p{.22\linewidth}p{.08\linewidth}p{.21\linewidth}p{.21\linewidth}p{.21\linewidth}}
+\par\vspace{9pt}\textbf{B. Point-estimate choices}\par\smallskip\begin{tabular}{@{}p{.2484\linewidth}p{.07\linewidth}p{.21\linewidth}p{.21\linewidth}p{.21\linewidth}@{}}
 \toprule \textbf{Group (episodes)} & \textbf{Score} & \textbf{Raw mean} & \textbf{Scaled mean} & \textbf{Episode median} \\ \midrule
 PickCube 170M (60) & Q & Path-gradient N & IG-N & IG-N \\
  & N & Equal-weight IG-Q & IG-N & IG-N \\
