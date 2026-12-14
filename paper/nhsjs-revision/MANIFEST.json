@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-11-02",
-  "scope": "Current approved abstract and whole-paper revision, with verified current supplement and research downloads",
+  "date": "2026-12-14",
+  "scope": "Download guide, download index, Online Word copy and supplement PDF of preprint version 4.0 at tag preprint-v4.0",
   "submission_status": "not_submitted_by_explicit_scope",
   "microsoft_word_verification": "not_performed; LibreOffice alternative accepted by owner",
   "libreoffice_clean_pages": {
@@ -10,23 +10,22 @@
   },
   "files": {
     "downloads.json": {
-      "bytes": 2928,
-      "sha256": "18ac910a1f282af34394978eb0dc57975e40d54a653e3e30bff9ceca9fbd8efc"
+      "bytes": 3120,
+      "sha256": "63c891f0f8c720b0fa10e8c729eb90ea97556fe70b53410295637fa4af1e256f"
     },
     "README.md": {
-      "bytes": 4070,
-      "sha256": "4304f46886fe3da299e26b535929c9087e4dca41450d6cb3ff5bd076a9b4c77d"
+      "bytes": 6728,
+      "sha256": "b7c50492af65a427f3f66d1936303ad3680714e822f433dc6ebe3df83b23f7ed"
     },
     "Online/How Scoring Responses Change Attribution Evaluation in a Diffusion Policy.docx": {
-      "bytes": 681598,
-      "sha256": "2e516b7dee94468fa5b6ce3cd5de92bd2d52d52818b1a31dc29aa762de6124c9"
+      "bytes": 865520,
+      "sha256": "cccdb722b778983683314bb986e4fe748ed1b11996def2c695ada336af1dd8e4"
     },
     "Supplement/supplementary-material.pdf": {
-      "bytes": 348978,
-      "sha256": "636b252579b2eeaa5cfff7afec4cbf02fdbd60bb77f3f52c42b928f1bd260b17"
+      "bytes": 542545,
+      "sha256": "945042f5beb5c99782fc817d342e51b658966d504939a355d0dfd139f9170a55"
     }
   },
-  "manuscript_source_sha256": "4197c2c52053dbd227ee7ce0009d23dbbe1c62bb36ea467eb1e85ba6444efad3",
-  "current_revision_tag": "nhsjs-revision-2026-11-02",
-  "historical_audit_snapshot": "nhsjs-audit-2026-11-01"
+  "manuscript_source_sha256": "3924eac149f012d93c1171cf0e48f09a2d40ef494c50504db3db6d9938e006ad",
+  "current_revision_tag": "preprint-v4.0"
 }
