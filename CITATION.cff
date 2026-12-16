@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "This citation file describes the repository snapshot tagged preprint-v4.0, which is the source snapshot of Zenodo version 4.0 of the preprint. The preferred citation uses DOI 10.5281/zenodo.22133506, which stands for all versions of the preprint and resolves to the latest one. Version 3.0, DOI 10.5281/zenodo.23269517, is the October 2026 manuscript. Earlier versions keep their own DOIs: version 2.0, 10.5281/zenodo.23091579 (Response Geometry in Integrated Gradients: A Diffusion-Policy Case Study); version 1.0, 10.5281/zenodo.22133507 (The Readout, Not the Denoiser: Per-Step Integrated Gradients for Diffusion-Policy Vision-Language-Action Models)."
-version: "preprint-v4.0"
-date-released: 2026-12-14
-url: "https://github.com/itscool2b/ig-response-geometry/tree/preprint-v4.0"
+message: "This citation file describes the repository snapshot tagged preprint-v4.1, which is the source snapshot of Zenodo version 4.1 of the preprint. The preferred citation uses DOI 10.5281/zenodo.22133506, which stands for all versions of the preprint and resolves to the latest one. Version 3.0, DOI 10.5281/zenodo.23269517, is the October 2026 manuscript. Earlier versions keep their own DOIs: version 4.0, 10.5281/zenodo.25184164 (How Scoring Responses Change Attribution Evaluation in a Diffusion Policy); version 2.0, 10.5281/zenodo.23091579 (Response Geometry in Integrated Gradients: A Diffusion-Policy Case Study); version 1.0, 10.5281/zenodo.22133507 (The Readout, Not the Denoiser: Per-Step Integrated Gradients for Diffusion-Policy Vision-Language-Action Models)."
+version: "preprint-v4.1"
+date-released: 2026-12-16
+url: "https://github.com/itscool2b/ig-response-geometry/tree/preprint-v4.1"
 title: "How Scoring Responses Change Attribution Evaluation in a Diffusion Policy (code and records)"
 authors:
   - family-names: Bajpai
@@ -15,7 +15,7 @@ preferred-citation:
   type: article
   doi: "10.5281/zenodo.22133506"
   url: "https://doi.org/10.5281/zenodo.22133506"
-  version: "4.0"
+  version: "4.1"
   title: "How Scoring Responses Change Attribution Evaluation in a Diffusion Policy"
   year: 2026
   authors:

@@ -17,4 +17,4 @@ The preplanned matched comparisons are separated from exploratory method prefere
 
 The manuscript retains the original AI-use disclosure. No journal submission is being made.
 
-The tag `preprint-v4.0` identifies the current revision. The [original submission tag](https://github.com/itscool2b/ig-response-geometry/tree/manuscript-2026-10-04-polish) and earlier delivery records remain historical snapshots.
+The tag `preprint-v4.1` identifies the current revision. The [original submission tag](https://github.com/itscool2b/ig-response-geometry/tree/manuscript-2026-10-04-polish) and earlier delivery records remain historical snapshots.
