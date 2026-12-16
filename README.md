@@ -11,7 +11,7 @@ The tag `preprint-v4.1` identifies the current revision. The tag `manuscript-202
 The identified 19-page submitted preprint was published on October 9, 2026 as [Zenodo version 3.0](https://doi.org/10.5281/zenodo.23269517), with the PDF bytes from the preserved October 4 snapshot and Arjun Bajpai as sole author.
 
 <!-- zenodo-v4-status:begin -->
-The public tag `preprint-v4.1` is the source snapshot of Zenodo version 4.1 of the preprint. The DOI [10.5281/zenodo.22133506](https://doi.org/10.5281/zenodo.22133506) stands for all versions and always resolves to the latest one. [Version 4.0](https://doi.org/10.5281/zenodo.25184164) is the manuscript of December 14, 2026. [Version 3.0](https://doi.org/10.5281/zenodo.23269517) is the earlier manuscript of October 2026.
+The public tag `preprint-v4.1` is the source snapshot of [Zenodo version 4.1](https://doi.org/10.5281/zenodo.25273996) of the preprint, published on December 16, 2026. The DOI [10.5281/zenodo.22133506](https://doi.org/10.5281/zenodo.22133506) stands for all versions and always resolves to the latest one. [Version 4.0](https://doi.org/10.5281/zenodo.25184164) is the manuscript of December 14, 2026. [Version 3.0](https://doi.org/10.5281/zenodo.23269517) is the earlier manuscript of October 2026.
 <!-- zenodo-v4-status:end -->
 
 The earlier Zenodo versions retain their own titles and DOIs: [Response Geometry in Integrated Gradients: A Diffusion-Policy Case Study](https://doi.org/10.5281/zenodo.23091579) is version 2, and [The Readout, Not the Denoiser: Per-Step Integrated Gradients for Diffusion-Policy Vision-Language-Action Models](https://doi.org/10.5281/zenodo.22133507) is version 1. Their histories and licenses remain preserved.
